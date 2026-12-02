@@ -19,8 +19,8 @@ export function Work() {
         />
 
         <div className="project-grid">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {projects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} delay={index * 70} />
           ))}
         </div>
       </div>

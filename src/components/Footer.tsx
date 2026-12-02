@@ -1,12 +1,13 @@
 import { site } from '../data/site';
 import { scrollToTop } from '../lib/scroll';
+import { Reveal } from './Reveal';
 
 const year = new Date().getFullYear();
 
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer__grid">
+      <Reveal className="container footer__grid">
         <div>
           <p className="footer__mark">{site.name}</p>
           <p className="footer__tag">{site.headline}</p>
@@ -37,9 +38,9 @@ export function Footer() {
             </li>
           </ul>
         </nav>
-      </div>
+      </Reveal>
 
-      <div className="container footer__base">
+      <Reveal className="container footer__base" delay={80}>
         <p>
           © {year} {site.name}. All rights reserved.
         </p>
@@ -47,7 +48,7 @@ export function Footer() {
         <button type="button" className="footer__top" onClick={scrollToTop}>
           Back to top
         </button>
-      </div>
+      </Reveal>
     </footer>
   );
 }

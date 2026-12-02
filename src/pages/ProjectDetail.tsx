@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { adjacentProject, getProject } from '../data/projects';
 import { usePageMeta } from '../lib/usePageMeta';
-import { Reveal } from '../components/Reveal';
+import { Reveal, useReveal } from '../components/Reveal';
 import { ArrowLeft, ArrowRight } from '../components/Icons';
 import { ProjectHeader } from '../components/projects/ProjectHeader';
 import { ProjectOverview } from '../components/projects/ProjectOverview';
@@ -16,6 +16,7 @@ export function ProjectDetail() {
   const { slug } = useParams();
   const project = getProject(slug);
   const { previous, next } = adjacentProject(slug ?? '');
+  const pagerRef = useReveal<HTMLElement>(60);
 
   usePageMeta(
     project ? `${project.title} — Aaisha Ayaz` : 'Project — Aaisha Ayaz',
@@ -28,12 +29,14 @@ export function ProjectDetail() {
     <article className="project-page">
       <header className="project-page__header">
         <div className="container">
-          <Link className="back-link" to="/?s=work">
-            <ArrowLeft />
-            All projects
-          </Link>
+          <Reveal className="project-page__head">
+            <Link className="back-link" to="/?s=work">
+              <ArrowLeft />
+              All projects
+            </Link>
 
-          <ProjectHeader project={project} />
+            <ProjectHeader project={project} />
+          </Reveal>
         </div>
       </header>
 
@@ -72,7 +75,11 @@ export function ProjectDetail() {
         </aside>
       </div>
 
-      <nav className="project-page__pager container" aria-label="More projects">
+      <nav
+        ref={pagerRef}
+        className="project-page__pager container reveal"
+        aria-label="More projects"
+      >
         <Link className="pager-link pager-link--previous" to={`/projects/${previous.slug}`}>
           <ArrowLeft />
           <span>

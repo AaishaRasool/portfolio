@@ -3,8 +3,8 @@ import type { Project } from '../data/projects';
 import { ArrowUpRight } from './Icons';
 import { useReveal } from './Reveal';
 
-export function ProjectCard({ project }: { project: Project }) {
-  const ref = useReveal<HTMLDivElement>();
+export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: number }) {
+  const ref = useReveal<HTMLDivElement>(delay);
 
   return (
     <div ref={ref} className="reveal">
