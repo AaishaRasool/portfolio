@@ -1,0 +1,360 @@
+/* ------------------------------------------------------------------
+   Section-level layout: hero, about, work, skills, contact.
+------------------------------------------------------------------ */
+
+/* Hero ---------------------------------------------------------------- */
+
+.hero {
+  min-height: calc(100svh - var(--nav-height));
+  display: flex;
+  flex-direction: column;
+  padding-block: clamp(3rem, 7vh, 5rem) clamp(2rem, 4vh, 3rem);
+}
+
+.hero__grid {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.hero__content {
+  max-width: 52rem;
+}
+
+/* Portrait -------------------------------------------------------------
+   Fixed 3:4 frame (the photo's native ratio), so it never stretches.
+   Shown as a small avatar above the content on mobile; on desktop it
+   scales to 27vw (capped at 420px) — sized against the hero headline so
+   the two read at the same visual weight without forcing the title to
+   rewrap (bounds verified empirically at 900/960/1014/1024/1440).
+--------------------------------------------------------------------- */
+.hero__portrait {
+  margin: 0;
+  width: clamp(7rem, 32vw, 10.5rem);
+  order: -1;
+}
+
+.hero__portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  /* Minimal motion: a soft scale-in that hands off to a slow,
+     barely-there float. Reduced-motion collapses both (base.css). */
+  animation:
+    portrait-in 0.9s var(--ease) 0.15s both,
+    portrait-float 7s ease-in-out 1.2s infinite;
+}
+
+@keyframes portrait-in {
+  from {
+    transform: scale(0.97);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (min-width: 900px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .hero__portrait {
+    order: 0;
+    width: clamp(15rem, 27vw, 26.25rem);
+  }
+}
+
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--tint);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent-solid);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  animation: status-pulse 2.8s var(--ease) infinite;
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 7px var(--accent-soft);
+  }
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero__eyebrow-rule {
+  flex: 0 0 2.25rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.hero__title-wrap {
+  margin-top: 1.15rem;
+}
+
+.hero__title {
+  font-size: var(--step-5);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  max-width: 16ch;
+}
+
+.hero__intro {
+  margin-top: 1.75rem;
+  max-width: 36rem;
+}
+
+.hero__intro p {
+  font-size: var(--step-1);
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 2.35rem;
+}
+
+.hero__meta {
+  margin-top: 2.75rem;
+}
+
+.hero__meta ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+}
+
+.hero__meta li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero__meta li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero__foot {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .hero__foot {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .hero__scroll {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .hero__scroll-line {
+    position: relative;
+    width: 5rem;
+    height: 1px;
+    background: var(--line-strong);
+    overflow: hidden;
+  }
+
+  .hero__scroll-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: translateX(-100%);
+    animation: scroll-sweep 2.8s var(--ease) infinite;
+  }
+
+  @keyframes scroll-sweep {
+    0% {
+      transform: translateX(-100%);
+    }
+    60%,
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* About ---------------------------------------------------------------- */
+
+.about__grid {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.about__grid .section-head {
+  margin-bottom: 0;
+}
+
+.about__body {
+  display: grid;
+  gap: 1.4rem;
+  align-content: start;
+}
+
+.about__lead {
+  font-size: var(--step-1);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.about__body p:not(.about__lead) {
+  color: var(--text-soft);
+}
+
+.about__facts {
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.85rem;
+}
+
+.about__facts dl {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.about__fact dt {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.about__fact dd {
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+@media (min-width: 640px) {
+  .about__facts dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 2.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .about__grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+/* Skills ---------------------------------------------------------------- */
+
+.skills__groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 640px) {
+  .skills__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .skills__groups {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Contact ---------------------------------------------------------------- */
+
+.contact__grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.contact__channels {
+  min-width: 0;
+}
+
+.contact__note {
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.contact__form-wrap {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .contact__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}

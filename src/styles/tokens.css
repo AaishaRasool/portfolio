@@ -1,0 +1,116 @@
+/* ------------------------------------------------------------------
+   Design tokens — one place to tune the whole identity.
+   Palette: blue-black ink, crisp bone text, electric blue accent.
+
+   Dark is the default. Light applies when dark mode is off: the boot
+   script in index.html sets data-theme="light" on <html> from the
+   system preference, and the nav toggle can override and persist the
+   choice. Every colour flows from these variables.
+------------------------------------------------------------------ */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #0a0e17;
+  --bg-soft: #0d1220;
+  --surface: #111726;
+  --surface-2: #161e31;
+
+  /* Lines */
+  --line: rgba(148, 163, 184, 0.16);
+  --line-strong: rgba(148, 163, 184, 0.34);
+
+  /* Text */
+  --text: #f2f5fa;
+  --text-soft: #aeb9cd;
+  --text-muted: #8b97ae;
+  --text-dim: #78829a;
+
+  /* Accent */
+  --accent: #4c93ff;
+  --accent-bright: #7db4ff;
+  --accent-solid: #3d8bff;
+  --accent-ink: #05101f;
+  --accent-soft: rgba(61, 139, 255, 0.14);
+  --accent-line: rgba(76, 147, 255, 0.45);
+
+  /* Translucent tints (card fills, pills, hover washes) */
+  --tint: rgba(255, 255, 255, 0.03);
+  --tint-soft: rgba(255, 255, 255, 0.015);
+
+  /* Chrome */
+  --nav-bg: rgba(10, 14, 23, 0.84);
+  --nav-solid: rgba(10, 14, 23, 0.97);
+  --shadow-soft: none;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia,
+    'Times New Roman', serif;
+  --font-body: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --step--1: clamp(0.82rem, 0.79rem + 0.14vw, 0.9rem);
+  --step-0: clamp(1rem, 0.97rem + 0.18vw, 1.075rem);
+  --step-1: clamp(1.2rem, 1.13rem + 0.35vw, 1.4rem);
+  --step-2: clamp(1.5rem, 1.36rem + 0.7vw, 1.95rem);
+  --step-3: clamp(1.95rem, 1.7rem + 1.3vw, 2.85rem);
+  --step-4: clamp(2.5rem, 1.95rem + 2.8vw, 4.25rem);
+  --step-5: clamp(3rem, 2rem + 4.8vw, 6rem);
+
+  /* Layout */
+  --container: 1160px;
+  --gutter: clamp(1.25rem, 4vw, 2.75rem);
+  --section-y: clamp(4.5rem, 9vw, 8.5rem);
+  --nav-height: 72px;
+
+  /* Shape */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------
+   Light theme — used when dark mode is off.
+   Same design language: paper-white ground, ink text, deeper electric
+   blue so the accent keeps AA contrast on light surfaces.
+------------------------------------------------------------------ */
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f6f7f9;
+  --bg-soft: #fbfbfd;
+  --surface: #ffffff;
+  --surface-2: #eef1f7;
+
+  /* Lines */
+  --line: rgba(15, 23, 42, 0.12);
+  --line-strong: rgba(15, 23, 42, 0.26);
+
+  /* Text */
+  --text: #101623;
+  --text-soft: #3f4759;
+  --text-muted: #5a6377;
+  --text-dim: #656f85;
+
+  /* Accent — darkened for light backgrounds */
+  --accent: #1f66e0;
+  --accent-bright: #1550bb;
+  --accent-solid: #1f66e0;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(31, 102, 224, 0.1);
+  --accent-line: rgba(31, 102, 224, 0.4);
+
+  /* Translucent tints */
+  --tint: rgba(15, 23, 42, 0.04);
+  --tint-soft: rgba(15, 23, 42, 0.025);
+
+  /* Chrome */
+  --nav-bg: rgba(246, 247, 249, 0.85);
+  --nav-solid: rgba(246, 247, 249, 0.97);
+  --shadow-soft: 0 1px 2px rgba(16, 22, 35, 0.05), 0 12px 32px rgba(16, 22, 35, 0.07);
+}
